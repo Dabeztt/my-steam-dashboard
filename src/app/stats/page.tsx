@@ -14,6 +14,7 @@ export default async function StatsPage() {
   const totalDays = Math.floor(totalPlaytime / 24);
   const playedGames = games.filter(g => g.playtime_forever > 0);
   const neverPlayed = games.length - playedGames.length;
+  const backlogRate = games.length > 0 ? Math.round((neverPlayed / games.length) * 100) : 0;
 
   const buckets = [
     { label: "0h", min: 0, max: 0, count: 0 },
@@ -32,17 +33,17 @@ export default async function StatsPage() {
 
   const statCards = [
     { icon: Gamepad2, label: "Total Games", value: games.length, color: "text-gaming-blue", bg: "bg-gaming-blue/10" },
-    { icon: Clock, label: "Total Playtime", value: `${totalPlaytime.toLocaleString()}h`, color: "text-gaming-red", bg: "bg-gaming-red/10" },
-    { icon: CheckCircle2, label: "Games Played", value: playedGames.length, color: "text-gaming-green", bg: "bg-gaming-green/10" },
-    { icon: Package, label: "Never Played", value: neverPlayed, color: "text-gaming-yellow", bg: "bg-gaming-yellow/10" },
+    { icon: Clock, label: "Hours Burned", value: `${totalPlaytime.toLocaleString()}h`, color: "text-gaming-red", bg: "bg-gaming-red/10" },
+    { icon: CheckCircle2, label: "Played", value: playedGames.length, color: "text-gaming-green", bg: "bg-gaming-green/10" },
+    { icon: Package, label: "Bought & Forgot", value: neverPlayed, color: "text-gaming-yellow", bg: "bg-gaming-yellow/10" },
   ];
 
   const quickStats = [
-    { icon: CalendarDays, label: "Total gaming days", value: `${totalDays} days` },
-    { icon: TrendingUp, label: "Average per game", value: `${playedGames.length > 0 ? Math.round(totalPlaytime / playedGames.length) : 0}h` },
-    { icon: Trophy, label: "Most played", value: topGames[0]?.name || "—" },
-    { icon: Archive, label: "Backlog rate", value: `${games.length > 0 ? Math.round((neverPlayed / games.length) * 100) : 0}%` },
-    { icon: Wallet, label: "Library value (est.)", value: `${(games.length * 300000).toLocaleString()}₫` },
+    { icon: CalendarDays, label: "Days of Gaming", value: `${totalDays} days` },
+    { icon: TrendingUp, label: "Avg per Game", value: `${playedGames.length > 0 ? Math.round(totalPlaytime / playedGames.length) : 0}h` },
+    { icon: Trophy, label: "Most Played", value: topGames[0]?.name || "—" },
+    { icon: Archive, label: "Backlog Rate", value: `${backlogRate}%` },
+    { icon: Wallet, label: "Est. Money Spent", value: `$${(games.length * 12).toLocaleString()}` },
   ];
 
   return (
@@ -52,22 +53,24 @@ export default async function StatsPage() {
           <BarChart3 className="w-7 h-7 text-gaming-cyan" />
           Gaming Stats
         </h2>
-        <p className="text-muted-foreground text-sm mt-1">Your real gaming data from Steam.</p>
+        <p className="text-muted-foreground text-sm mt-1">
+          Real data from your Steam account. Every number tells a story.
+        </p>
       </div>
 
       {/* Overview */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
-        {statCards.map((stat) => {
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        {statCards.map((stat, i) => {
           const Icon = stat.icon;
           return (
-            <Card key={stat.label} className="border-border bg-card hover:-translate-y-0.5 transition-all duration-200 cursor-default">
+            <Card key={stat.label} className={`border-border bg-card card-glow cursor-default stagger-${i + 1}`}>
               <CardContent className="flex items-center gap-4 p-5">
-                <div className={`w-14 h-14 rounded-lg ${stat.bg} flex items-center justify-center`}>
-                  <Icon className={`w-7 h-7 ${stat.color}`} />
+                <div className={`w-12 h-12 rounded-lg ${stat.bg} flex items-center justify-center flex-shrink-0`}>
+                  <Icon className={`w-6 h-6 ${stat.color}`} />
                 </div>
                 <div>
-                  <div className="text-[28px] font-bold leading-tight">{stat.value}</div>
-                  <div className="text-sm text-muted-foreground">{stat.label}</div>
+                  <div className="text-[26px] font-bold leading-tight">{stat.value}</div>
+                  <div className="text-xs text-muted-foreground">{stat.label}</div>
                 </div>
               </CardContent>
             </Card>
@@ -77,7 +80,7 @@ export default async function StatsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Playtime Distribution */}
-        <Card className="border-border bg-card">
+        <Card className="border-border bg-card card-glow">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
               <BarChart3 className="w-4 h-4 text-gaming-cyan" />
@@ -101,7 +104,7 @@ export default async function StatsPage() {
         </Card>
 
         {/* Quick Stats */}
-        <Card className="border-border bg-card">
+        <Card className="border-border bg-card card-glow">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
               <Zap className="w-4 h-4 text-gaming-yellow" />
@@ -128,11 +131,11 @@ export default async function StatsPage() {
       </div>
 
       {/* Full Table */}
-      <Card className="border-border bg-card mt-5">
+      <Card className="border-border bg-card mt-5 card-glow">
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
             <Trophy className="w-4 h-4 text-gaming-yellow" />
-            Top {topGames.length} by Playtime
+            Top {topGames.length} Most Played
           </CardTitle>
         </CardHeader>
         <CardContent>

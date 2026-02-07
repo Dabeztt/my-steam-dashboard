@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* ===========================
+   STEAM COMPANION — Design System
+   Dark Gaming Theme + shadcn/ui
+   =========================== */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Colors — Dark Gaming */
+  --color-background: #0a0e17;
+  --color-foreground: #e4e8f1;
+
+  --color-card: #1a2235;
+  --color-card-foreground: #e4e8f1;
+
+  --color-popover: #1a2235;
+  --color-popover-foreground: #e4e8f1;
+
+  --color-primary: #4a9eff;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #111827;
+  --color-secondary-foreground: #e4e8f1;
+
+  --color-muted: #111827;
+  --color-muted-foreground: #8b95a8;
+
+  --color-accent: #212d45;
+  --color-accent-foreground: #e4e8f1;
+
+  --color-destructive: #e74c3c;
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: #1e293b;
+  --color-input: #1e293b;
+  --color-ring: #4a9eff;
+
+  /* Gaming accent palette */
+  --color-gaming-blue: #4a9eff;
+  --color-gaming-cyan: #00d4ff;
+  --color-gaming-green: #2ecc71;
+  --color-gaming-red: #e74c3c;
+  --color-gaming-yellow: #f1c40f;
+  --color-gaming-purple: #9b59b6;
+  --color-gaming-orange: #e67e22;
+
+  /* Sidebar */
+  --color-sidebar: #0d1321;
+  --color-sidebar-foreground: #8b95a8;
+  --color-sidebar-hover: #1a2235;
+  --color-sidebar-active: #4a9eff;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Sidebar width */
+  --spacing-sidebar: 260px;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* --- Base --- */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-background); }
+::-webkit-scrollbar-thumb { background: #505a6e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #8b95a8; }
+
+/* --- Layout --- */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  width: var(--spacing-sidebar);
+  background: var(--color-sidebar);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+}
+
+/* --- Main Content --- */
+.main-content {
+  margin-left: var(--spacing-sidebar);
+  flex: 1;
+  padding: 32px 40px;
+  min-height: 100vh;
+}
+
+/* --- Wheel Spinner --- */
+.wheel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 40px 0;
+}
+
+.wheel {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--color-gaming-blue) 0deg 45deg,
+    var(--color-gaming-purple) 45deg 90deg,
+    var(--color-gaming-green) 90deg 135deg,
+    var(--color-gaming-orange) 135deg 180deg,
+    var(--color-gaming-red) 180deg 225deg,
+    var(--color-gaming-cyan) 225deg 270deg,
+    var(--color-gaming-yellow) 270deg 315deg,
+    var(--color-gaming-blue) 315deg 360deg
+  );
+  border: 4px solid var(--color-border);
+  position: relative;
+  transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(0, 0, 0, 0.3);
+}
+
+.wheel::after {
+  content: '▼';
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  color: var(--color-gaming-yellow);
+  text-shadow: 0 2px 8px rgba(241, 196, 15, 0.5);
+}
+
+.wheel-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--color-background);
+  border: 3px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  z-index: 2;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(74, 158, 255, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(74, 158, 255, 0.6); }
+}
+
+.animate-in {
+  animation: fadeIn 0.4s ease both;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .main-content { margin-left: 0; padding: 20px 16px; }
+}

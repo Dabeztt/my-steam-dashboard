@@ -98,7 +98,7 @@ export default function PlayNextPage() {
           <Dice5 className="w-7 h-7 text-gaming-purple" /> Play Next
         </h2>
         <p className="text-muted-foreground text-sm mt-1">
-          Can't decide? {filteredGames.length} games waiting. Let fate choose.
+          Can&apos;t decide? {filteredGames.length} games waiting. Let fate choose.
         </p>
       </div>
 

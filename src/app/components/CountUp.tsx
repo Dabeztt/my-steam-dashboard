@@ -13,7 +13,10 @@ export default function CountUp({ target, duration = 1200, suffix = "", classNam
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) { setValue(target); return; }
+    if (prefersReduced) {
+      const raf = requestAnimationFrame(() => setValue(target));
+      return () => cancelAnimationFrame(raf);
+    }
 
     const start = performance.now();
     let raf: number;

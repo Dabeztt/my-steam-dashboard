@@ -40,7 +40,10 @@ export default function AnimateIn({
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) { setIsVisible(true); return; }
+    if (prefersReduced) {
+      const raf = requestAnimationFrame(() => setIsVisible(true));
+      return () => cancelAnimationFrame(raf);
+    }
 
     const el = ref.current;
     if (!el) return;

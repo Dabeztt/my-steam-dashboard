@@ -1,4 +1,4 @@
-import { getDeals, getDealLink, type CheapSharkDeal } from "../lib/cheapshark";
+import { getDeals, getDealLink } from "../lib/cheapshark";
 import { getOwnedGames } from "../lib/steam-api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

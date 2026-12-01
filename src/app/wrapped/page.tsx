@@ -1,4 +1,4 @@
-import { getOwnedGames, getRecentlyPlayed, getPlayerSummary, minutesToHours, getGameHeaderImage } from "../lib/steam-api";
+import { getOwnedGames, getRecentlyPlayed, getPlayerSummary, minutesToHours, getGameHeaderImage, getAccountAgeDays } from "../lib/steam-api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -34,8 +34,7 @@ export default async function WrappedPage() {
   const topAllTime = allTimeSorted[0];
 
   // Account age
-  const accountCreated = profile?.timecreated ? new Date(profile.timecreated * 1000) : null;
-  const accountAgeDays = accountCreated ? Math.floor((Date.now() - accountCreated.getTime()) / (1000 * 60 * 60 * 24)) : 0;
+  const accountAgeDays = getAccountAgeDays(profile?.timecreated);
   const accountAgeYears = (accountAgeDays / 365).toFixed(1);
 
   // Avg hours per day (all time)
@@ -234,7 +233,7 @@ export default async function WrappedPage() {
             <div className="text-sm">
               <span className="text-muted-foreground">Your total playtime equals </span>
               <span className="font-bold text-foreground">{Math.floor(totalPlaytime / 24)} full days</span>
-              <span className="text-muted-foreground"> of non-stop gaming. That's </span>
+              <span className="text-muted-foreground"> of non-stop gaming. That&apos;s </span>
               <span className="font-bold text-foreground">{(totalPlaytime / 24 / 7).toFixed(1)} weeks</span>
               <span className="text-muted-foreground">.</span>
             </div>

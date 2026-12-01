@@ -17,7 +17,7 @@ export default async function StatsPage() {
   const backlogRate = games.length > 0 ? Math.round((neverPlayed / games.length) * 100) : 0;
 
   const buckets = [
-    { label: "0h", min: 0, max: 0, count: 0 },
+    { label: "0h", min: 0, max: 1, count: 0 },
     { label: "<1h", min: 1, max: 60, count: 0 },
     { label: "1-10h", min: 60, max: 600, count: 0 },
     { label: "10-50h", min: 600, max: 3000, count: 0 },

@@ -53,7 +53,7 @@ export default function DashboardClient({ profile, totalGames, totalPlaytime, re
               />
             )}
             <div>
-              <h2 className="text-[28px] font-bold tracking-tight">
+              <h2 className="text-[28px] font-bold tracking-tight" suppressHydrationWarning>
                 {greeting}
               </h2>
               <p className="text-muted-foreground text-sm mt-1">

@@ -96,6 +96,11 @@ export function unixToDate(timestamp: number): string {
   return new Date(timestamp * 1000).toISOString().split("T")[0];
 }
 
+export function getAccountAgeDays(timecreated?: number): number {
+  if (!timecreated) return 0;
+  return Math.floor((Date.now() - timecreated * 1000) / (1000 * 60 * 60 * 24));
+}
+
 export function getGameHeaderImage(appid: number): string {
   return `https://cdn.akamai.steamstatic.com/steam/apps/${appid}/header.jpg`;
 }
